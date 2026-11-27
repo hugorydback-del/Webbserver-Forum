@@ -1,0 +1,16 @@
+<h1>Forum</h1>
+{% if session.username %}
+    <p>Inloggad som {{ session.username }} | <a href="/logout">Logga ut</a></p>
+    <form method="post">
+        Ny tråd: <input type="text" name="title">
+        <input type="submit" value="Skapa">
+    </form>
+{% else %}
+    <p><a href="/login">Logga in</a></p>
+{% endif %}
+<h2>Trådar</h2>
+<ul>
+{% for t in topics %}
+    <li><a href="/topic/{{ t.id }}">{{ t.title }}</a> (startad av {{ t.username }})</li>
+{% endfor %}
+</ul>

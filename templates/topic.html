@@ -1,0 +1,13 @@
+<p><a href="/">Tillbaka</a></p>
+<h1>{{ title }}</h1>
+{% for p in posts %}
+    <p><b>{{ p.username }}:</b> {{ p.text }}</p>
+{% endfor %}
+{% if session.username %}
+    <form method="post">
+        <input type="text" name="text">
+        <input type="submit" value="Skicka">
+    </form>
+{% else %}
+    <p><a href="/login">Logga in</a> för att svara.</p>
+{% endif %}
